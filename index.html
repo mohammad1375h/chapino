@@ -312,15 +312,24 @@ footer strong {color:var(--gold)}
 function calculateOrder() {
   const quantity = Number(document.getElementById("quantity").value);
 
-  if (quantity < 1 || !Number.isFinite(quantity)) {
+  if (!Number.isFinite(quantity) || quantity < 1) {
     alert("لطفاً تعداد ضرب چاپ را وارد کنید.");
     return;
   }
 
-  const price = quantity * 4500;
+  let total = quantity * 4500;
+  let discount = 0;
 
-  document.getElementById("orderPrice").innerText =
-    "هزینه تقریبی: " + price.toLocaleString("fa-IR") + " تومان";
+  if (quantity > 10000) {
+    discount = 500000;
+  }
+
+  const finalPrice = total - discount;
+
+  document.getElementById("orderPrice").innerHTML =
+    "مبلغ اولیه: " + total.toLocaleString("fa-IR") + " تومان<br>" +
+    "تخفیف: " + discount.toLocaleString("fa-IR") + " تومان<br>" +
+    "مبلغ نهایی: " + finalPrice.toLocaleString("fa-IR") + " تومان";
 }
 
 document.getElementById("orderForm").addEventListener("submit", function(e) {
