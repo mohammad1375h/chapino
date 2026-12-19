@@ -1,13 +1,297 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#6546A5">
-  <title>CHAPINO | سفارش آنلاین چاپ</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#064E46">
+<title>CHAPINO | سامانه سفارش آنلاین چاپ</title>
+<style>
+:root {
+  --green:#064E46;
+  --green2:#0B6257;
+  --gold:#D4AF37;
+  --cream:#F5F3ED;
+  --white:#FFFFFF;
+  --text:#24332F;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.9;
+}
+header {
+  background:var(--green);
+  padding:16px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+  border-bottom:3px solid var(--gold);
+}
+.logo {
+  color:var(--gold);
+  font-size:28px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+nav {display:flex;gap:22px;flex-wrap:wrap}
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+}
+nav a:hover {color:var(--gold)}
+.hero {
+  background:linear-gradient(135deg,#043B35,#0B6257);
+  color:white;
+  padding:85px 7%;
+  text-align:center;
+}
+.hero h1 {
+  color:var(--gold);
+  font-size:38px;
+  margin-bottom:15px;
+}
+.hero p {
+  max-width:650px;
+  margin:0 auto 28px;
+  color:#F2EEE2;
+}
+.btn {
+  display:inline-block;
+  background:var(--gold);
+  color:#173D35;
+  padding:12px 25px;
+  border-radius:9px;
+  text-decoration:none;
+  font-weight:bold;
+  border:none;
+  cursor:pointer;
+}
+.btn:hover {background:#E5C65C}
+section {padding:65px 7%}
+.section-title {
+  text-align:center;
+  color:var(--green);
+  font-size:26px;
+  margin-bottom:12px;
+}
+.section-desc {
+  text-align:center;
+  color:#68736E;
+  margin-bottom:32px;
+}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:18px;
+}
+.card {
+  background:white;
+  padding:25px 20px;
+  border-radius:15px;
+  text-align:center;
+  border:1px solid #E8E3D6;
+  box-shadow:0 5px 18px #183d3510;
+}
+.card .symbol {
+  font-size:34px;
+  color:var(--gold);
+  margin-bottom:8px;
+}
+.card h3 {color:var(--green);margin-bottom:8px}
+.calculator {
+  max-width:570px;
+  margin:auto;
+  background:white;
+  padding:28px;
+  border-radius:16px;
+  border-top:4px solid var(--gold);
+  box-shadow:0 5px 20px #183d3510;
+}
+label {
+  display:block;
+  margin:14px 0 6px;
+  font-weight:bold;
+}
+input,select,textarea {
+  width:100%;
+  padding:13px;
+  border:1px solid #D8DED9;
+  border-radius:8px;
+  font:inherit;
+  background:#FFFEFC;
+}
+input:focus,select:focus,textarea:focus {
+  outline:2px solid var(--gold);
+  border-color:var(--gold);
+}
+.result {
+  margin-top:20px;
+  background:var(--green);
+  color:white;
+  padding:18px;
+  border-radius:10px;
+  text-align:center;
+}
+.result strong {
+  color:var(--gold);
+  font-size:24px;
+}
+.note {
+  font-size:12px;
+  color:#69756F;
+  margin-top:12px;
+}
+.steps {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+  text-align:center;
+}
+.step {
+  padding:20px;
+  background:#EAE8DE;
+  border-radius:12px;
+}
+.step b {
+  display:block;
+  color:var(--green);
+  font-size:20px;
+}
+footer {
+  background:var(--green);
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+  border-top:3px solid var(--gold);
+}
+footer strong {color:var(--gold)}
+@media(max-width:600px) {
+  header {justify-content:center;text-align:center}
+  nav {justify-content:center;gap:13px}
+  .hero {padding:60px 6%}
+  .hero h1 {font-size:29px}
+  section {padding:48px 6%}
+}
+</style>
 </head>
 <body>
-  <h1>به چاپینو خوش آمدید</h1>
+
+<header>
+  <div class="logo">CHAPINO</div>
+  <nav>
+    <a href="#home">خانه</a>
+    <a href="#services">خدمات چاپ</a>
+    <a href="#calculator">محاسبه قیمت</a>
+    <a href="#steps">مراحل سفارش</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <h1>چاپینو؛ سفارش چاپ آسان و سریع</h1>
+  <p>
+    خدمات چاپ خود را آنلاین سفارش دهید.
+    از ثبت سفارش و محاسبه قیمت تا آماده‌سازی و تحویل،
+    همه‌چیز در یک سامانه ساده و منظم.
+  </p>
+  <a class="btn" href="#calculator">محاسبه قیمت چاپ</a>
+</section>
+
+<section id="services">
+  <h2 class="section-title">خدمات چاپ چاپینو</h2>
+  <p class="section-desc">خدمات موردنیاز کسب‌وکار خود را انتخاب کنید.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="symbol">▤</div>
+      <h3>چاپ تراکت</h3>
+      <p>چاپ انواع تراکت تبلیغاتی</p>
+    </div>
+    <div class="card">
+      <div class="symbol">▧</div>
+      <h3>چاپ بنر</h3>
+      <p>چاپ بنر و محصولات تبلیغاتی</p>
+    </div>
+    <div class="card">
+      <div class="symbol">▣</div>
+      <h3>چاپ سیلک</h3>
+      <p>چاپ روی سطوح و محصولات مختلف</p>
+    </div>
+    <div class="card">
+      <div class="symbol">▤</div>
+      <h3>چاپ اختصاصی</h3>
+      <p>ثبت درخواست برای خدمات خاص</p>
+    </div>
+  </div>
+</section>
+
+<section id="calculator">
+  <h2 class="section-title">محاسبه آنلاین قیمت</h2>
+  <p class="section-desc">تعداد ضرب چاپ را وارد کنید تا مبلغ پایه محاسبه شود.</p>
+
+  <div class="calculator">
+    <label for="hits">تعداد ضرب چاپ</label>
+    <input id="hits" type="number" min="1" step="1"
+      placeholder="مثلاً 1000" oninput="calculate()">
+
+    <div class="result">
+      <div>مبلغ پایه سفارش</div>
+      <strong id="price">۰ تومان</strong>
+    </div>
+    <p class="note">
+      نرخ پایه هر ضرب چاپ ۴٬۵۰۰ تومان است.
+      هزینه‌های جانبی احتمالی جداگانه محاسبه می‌شوند.
+      مبلغ نهایی پس از بررسی سفارش تأیید خواهد شد.
+    </p>
+  </div>
+</section>
+
+<section id="steps">
+  <h2 class="section-title">مراحل ثبت سفارش</h2>
+  <p class="section-desc">سفارش خود را در چند مرحله ساده ثبت کنید.</p>
+
+  <div class="steps">
+    <div class="step">
+      <b>۱</b>
+      انتخاب خدمات چاپ
+    </div>
+    <div class="step">
+      <b>۲</b>
+      ارسال مشخصات و فایل
+    </div>
+    <div class="step">
+      <b>۳</b>
+      دریافت پیش‌فاکتور
+    </div>
+    <div class="step">
+      <b>۴</b>
+      پرداخت و پیگیری سفارش
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>CHAPINO</strong>
   <p>سامانه سفارش آنلاین خدمات چاپ</p>
+  <p>تمام حقوق برای چاپینو محفوظ است.</p>
+</footer>
+
+<script>
+function calculate() {
+  const hits = Number(document.getElementById("hits").value);
+  const price = hits > 0 ? hits * 4500 : 0;
+  document.getElementById("price").textContent =
+    price.toLocaleString("fa-IR") + " تومان";
+}
+</script>
+
 </body>
 </html>
