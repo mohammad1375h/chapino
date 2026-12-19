@@ -277,7 +277,59 @@ footer strong {color:var(--gold)}
   </div>
 </section>
 </main>
+<section id="order" class="order-section">
+  <div class="container">
+    <h2>ثبت سفارش آنلاین چاپ</h2>
+    <p>مشخصات سفارش خود را وارد کنید.</p>
 
+    <form id="orderForm">
+      <label>نوع خدمات چاپ</label>
+      <select id="service" required>
+        <option value="">انتخاب کنید</option>
+        <option value="چاپ تراکت">چاپ تراکت</option>
+        <option value="چاپ بنر">چاپ بنر</option>
+        <option value="چاپ سیلک">چاپ سیلک</option>
+        <option value="سایر خدمات چاپ">سایر خدمات چاپ</option>
+      </select>
+
+      <label>تعداد ضرب چاپ</label>
+      <input type="number" id="quantity" min="1" required>
+
+      <label>ابعاد یا توضیحات سفارش</label>
+      <input type="text" id="dimensions" placeholder="مثلاً 20 در 30 سانتی‌متر">
+
+      <label>بارگذاری فایل طرح</label>
+      <input type="file" id="design" accept=".jpg,.jpeg,.png,.pdf,.cdr,.ai">
+
+      <button type="button" onclick="calculateOrder()">محاسبه هزینه</button>
+
+      <h3 id="orderPrice">هزینه تقریبی: ۰ تومان</h3>
+
+      <button type="submit">ثبت سفارش</button>
+    </form>
+  </div>
+</section>
+
+<script>
+function calculateOrder() {
+  const quantity = Number(document.getElementById("quantity").value);
+
+  if (quantity < 1 || !Number.isFinite(quantity)) {
+    alert("لطفاً تعداد ضرب چاپ را وارد کنید.");
+    return;
+  }
+
+  const price = quantity * 4500;
+
+  document.getElementById("orderPrice").innerText =
+    "هزینه تقریبی: " + price.toLocaleString("fa-IR") + " تومان";
+}
+
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  alert("فرم اولیه آماده است؛ اتصال ثبت سفارش در مرحله بعد انجام می‌شود.");
+});
+</script>
 <footer>
   <strong>CHAPINO</strong>
   <p>سامانه سفارش آنلاین خدمات چاپ</p>
