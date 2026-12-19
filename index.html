@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#064E46">
 <title>CHAPINO | سامانه سفارش آنلاین چاپ</title>
+
 <style>
 :root {
   --green:#064E46;
@@ -75,6 +76,10 @@ nav a:hover {color:var(--gold)}
   font:inherit;
 }
 .btn:hover {background:#E5C65C}
+.btn:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
 section {padding:65px 7%}
 .section-title {
   text-align:center;
@@ -170,6 +175,33 @@ input:focus,select:focus,textarea:focus {
   display:block;
   color:var(--green);
   font-size:20px;
+}
+.success-box {
+  display:none;
+  max-width:600px;
+  margin:20px auto 0;
+  padding:22px;
+  border-radius:12px;
+  background:#E5F3E9;
+  border:1px solid #A8D4B3;
+  color:#174B2A;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.success-box h3 {margin-bottom:10px}
+.tracking-code {
+  display:inline-block;
+  background:white;
+  padding:8px 16px;
+  border-radius:8px;
+  font-weight:bold;
+  direction:ltr;
+  margin:8px;
+}
+.error-message {
+  color:#A12626;
+  text-align:center;
+  margin-top:12px;
 }
 footer {
   background:var(--green);
@@ -273,11 +305,12 @@ footer strong {color:var(--gold)}
   <form class="order-form" id="orderForm">
 
     <label for="customerName">نام و نام خانوادگی</label>
-    <input type="text" id="customerName" required placeholder="نام شما">
+    <input type="text" id="customerName" required
+      maxlength="100" placeholder="نام شما">
 
     <label for="customerPhone">شماره تماس</label>
     <input type="tel" id="customerPhone" required
-      placeholder="مثلاً 09123456789">
+      maxlength="20" placeholder="مثلاً 09123456789">
 
     <label for="service">نوع خدمات چاپ</label>
     <select id="service" required>
@@ -285,21 +318,26 @@ footer strong {color:var(--gold)}
     </select>
 
     <label for="quantity">تعداد ضرب چاپ</label>
-    <input type="number" id="quantity" min="1" step="1"
-      required placeholder="تعداد را وارد کنید"
+    <input type="number" id="quantity" min="1" max="10000000"
+      step="1" required placeholder="تعداد را وارد کنید"
       oninput="calculateOrder()">
 
     <label for="dimensions">ابعاد یا توضیحات سفارش</label>
-    <input type="text" id="dimensions"
+    <input type="text" id="dimensions" maxlength="300"
       placeholder="مثلاً 20 در 30 سانتی‌متر">
 
     <label for="description">توضیحات تکمیلی</label>
-    <textarea id="description" rows="3"
+    <textarea id="description" rows="3" maxlength="2000"
       placeholder="توضیحات سفارش خود را بنویسید"></textarea>
 
     <label for="design">بارگذاری فایل طرح</label>
     <input type="file" id="design"
       accept=".jpg,.jpeg,.png,.pdf,.cdr,.ai">
+
+    <p class="note">
+      انتخاب فایل در حال حاضر فقط روی دستگاه شما انجام می‌شود.
+      ذخیره و ارسال فایل طرح در مرحله بعد فعال خواهد شد.
+    </p>
 
     <div class="result">
       <div>مبلغ پایه: <strong id="orderBase">۰</strong> تومان</div>
@@ -307,12 +345,24 @@ footer strong {color:var(--gold)}
       <div>مبلغ نهایی: <strong id="orderFinal">۰</strong> تومان</div>
     </div>
 
-    <button type="submit" class="btn">ثبت درخواست سفارش</button>
+    <button type="submit" class="btn" id="submitOrder">
+      ثبت درخواست سفارش
+    </button>
 
     <p class="note">
       مبلغ نمایش‌داده‌شده تقریبی است و پس از بررسی مشخصات سفارش تأیید می‌شود.
     </p>
+
+    <div id="orderError" class="error-message" role="alert"></div>
   </form>
+
+  <div class="success-box" id="orderSuccess" aria-live="polite">
+    <h3>سفارش شما با موفقیت ثبت شد.</h3>
+    <p>کد پیگیری سفارش شما:</p>
+    <div class="tracking-code" id="trackingCode"></div>
+    <p id="successPrice"></p>
+    <p>این کد را برای پیگیری سفارش نزد خود نگه دارید.</p>
+  </div>
 </section>
 
 <section id="steps">
@@ -378,17 +428,79 @@ function calculateOrder() {
   showPrice(quantity, "orderBase", "orderDiscount", "orderFinal");
 }
 
-document.getElementById("orderForm").addEventListener("submit", function(e) {
+document.getElementById("orderForm").addEventListener("submit", async function(e) {
   e.preventDefault();
+
+  const form = this;
+  const button = document.getElementById("submitOrder");
+  const errorBox = document.getElementById("orderError");
+  const successBox = document.getElementById("orderSuccess");
+
+  errorBox.textContent = "";
+  successBox.style.display = "none";
 
   const quantity = Number(document.getElementById("quantity").value);
 
-  if (!Number.isSafeInteger(quantity) || quantity < 1) {
-    alert("لطفاً تعداد معتبر ضرب چاپ را وارد کنید.");
+  if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 10000000) {
+    errorBox.textContent = "لطفاً تعداد معتبر ضرب چاپ را وارد کنید.";
     return;
   }
 
-  alert("فرم اولیه آماده است؛ اتصال ذخیره سفارش در مرحله بعد انجام می‌شود.");
+  const data = {
+    name: document.getElementById("customerName").value.trim(),
+    phone: document.getElementById("customerPhone").value.trim(),
+    quantity: quantity,
+    dimensions: document.getElementById("dimensions").value.trim(),
+    description: document.getElementById("description").value.trim()
+  };
+
+  if (!data.name || !data.phone) {
+    errorBox.textContent = "لطفاً نام و شماره تماس را وارد کنید.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "در حال ثبت سفارش...";
+
+  try {
+    const response = await fetch("/api/orders", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "ثبت سفارش انجام نشد.");
+    }
+
+    document.getElementById("trackingCode").textContent =
+      result.trackingCode;
+
+    document.getElementById("successPrice").textContent =
+      "مبلغ نهایی: " +
+      Number(result.finalPrice).toLocaleString("fa-IR") +
+      " تومان";
+
+    successBox.style.display = "block";
+    form.reset();
+    calculateOrder();
+
+    successBox.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  } catch (error) {
+    errorBox.textContent =
+      error.message || "خطا در ارتباط با سرور. دوباره تلاش کنید.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "ثبت درخواست سفارش";
+  }
 });
 </script>
 
