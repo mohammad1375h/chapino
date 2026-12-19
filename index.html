@@ -72,6 +72,7 @@ nav a:hover {color:var(--gold)}
   font-weight:bold;
   border:none;
   cursor:pointer;
+  font:inherit;
 }
 .btn:hover {background:#E5C65C}
 section {padding:65px 7%}
@@ -105,8 +106,8 @@ section {padding:65px 7%}
   margin-bottom:8px;
 }
 .card h3 {color:var(--green);margin-bottom:8px}
-.calculator {
-  max-width:570px;
+.calculator,.order-form {
+  max-width:600px;
   margin:auto;
   background:white;
   padding:28px;
@@ -141,12 +142,18 @@ input:focus,select:focus,textarea:focus {
 }
 .result strong {
   color:var(--gold);
-  font-size:24px;
+  font-size:21px;
 }
+.result div {margin:5px 0}
 .note {
   font-size:12px;
   color:#69756F;
   margin-top:12px;
+}
+.order-section {background:#ECEAE1}
+.order-form button {
+  width:100%;
+  margin-top:20px;
 }
 .steps {
   display:grid;
@@ -178,9 +185,11 @@ footer strong {color:var(--gold)}
   .hero {padding:60px 6%}
   .hero h1 {font-size:29px}
   section {padding:48px 6%}
+  .calculator,.order-form {padding:20px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -188,12 +197,14 @@ footer strong {color:var(--gold)}
   <nav>
     <a href="#home">خانه</a>
     <a href="#services">خدمات چاپ</a>
+    <a href="#calculator">محاسبه قیمت</a>
     <a href="#order">ثبت سفارش</a>
     <a href="#steps">مراحل سفارش</a>
   </nav>
 </header>
 
 <main>
+
 <section class="hero" id="home">
   <h1>چاپینو؛ دنیای چاپ و تبلیغات</h1>
   <p>
@@ -234,7 +245,7 @@ footer strong {color:var(--gold)}
 
 <section id="calculator">
   <h2 class="section-title">محاسبه آنلاین قیمت</h2>
-  <p class="section-desc">تعداد ضرب چاپ را وارد کنید تا مبلغ پایه محاسبه شود.</p>
+  <p class="section-desc">تعداد ضرب چاپ را وارد کنید تا مبلغ و تخفیف محاسبه شود.</p>
 
   <div class="calculator">
     <label for="hits">تعداد ضرب چاپ</label>
@@ -242,15 +253,66 @@ footer strong {color:var(--gold)}
       placeholder="مثلاً 1000" oninput="calculate()">
 
     <div class="result">
-      <div>مبلغ پایه سفارش</div>
-      <strong id="price">۰ تومان</strong>
+      <div>مبلغ پایه: <strong id="priceBase">۰</strong> تومان</div>
+      <div>تخفیف: <strong id="priceDiscount">۰</strong> تومان</div>
+      <div>مبلغ نهایی: <strong id="priceFinal">۰</strong> تومان</div>
     </div>
+
     <p class="note">
       نرخ پایه هر ضرب چاپ ۴٬۵۰۰ تومان است.
+      سفارش‌های بیشتر از ۵٬۰۰۰ ضرب شامل یک میلیون تومان تخفیف ثابت می‌شوند.
       هزینه‌های جانبی احتمالی جداگانه محاسبه می‌شوند.
-      مبلغ نهایی پس از بررسی سفارش تأیید خواهد شد.
     </p>
   </div>
+</section>
+
+<section class="order-section" id="order">
+  <h2 class="section-title">ثبت سفارش آنلاین</h2>
+  <p class="section-desc">مشخصات سفارش چاپ سیلک خود را وارد کنید.</p>
+
+  <form class="order-form" id="orderForm">
+
+    <label for="customerName">نام و نام خانوادگی</label>
+    <input type="text" id="customerName" required placeholder="نام شما">
+
+    <label for="customerPhone">شماره تماس</label>
+    <input type="tel" id="customerPhone" required
+      placeholder="مثلاً 09123456789">
+
+    <label for="service">نوع خدمات چاپ</label>
+    <select id="service" required>
+      <option value="چاپ سیلک">چاپ سیلک</option>
+    </select>
+
+    <label for="quantity">تعداد ضرب چاپ</label>
+    <input type="number" id="quantity" min="1" step="1"
+      required placeholder="تعداد را وارد کنید"
+      oninput="calculateOrder()">
+
+    <label for="dimensions">ابعاد یا توضیحات سفارش</label>
+    <input type="text" id="dimensions"
+      placeholder="مثلاً 20 در 30 سانتی‌متر">
+
+    <label for="description">توضیحات تکمیلی</label>
+    <textarea id="description" rows="3"
+      placeholder="توضیحات سفارش خود را بنویسید"></textarea>
+
+    <label for="design">بارگذاری فایل طرح</label>
+    <input type="file" id="design"
+      accept=".jpg,.jpeg,.png,.pdf,.cdr,.ai">
+
+    <div class="result">
+      <div>مبلغ پایه: <strong id="orderBase">۰</strong> تومان</div>
+      <div>تخفیف: <strong id="orderDiscount">۰</strong> تومان</div>
+      <div>مبلغ نهایی: <strong id="orderFinal">۰</strong> تومان</div>
+    </div>
+
+    <button type="submit" class="btn">ثبت درخواست سفارش</button>
+
+    <p class="note">
+      مبلغ نمایش‌داده‌شده تقریبی است و پس از بررسی مشخصات سفارش تأیید می‌شود.
+    </p>
+  </form>
 </section>
 
 <section id="steps">
@@ -258,85 +320,15 @@ footer strong {color:var(--gold)}
   <p class="section-desc">سفارش خود را در چند مرحله ساده ثبت کنید.</p>
 
   <div class="steps">
-    <div class="step">
-      <b>۱</b>
-      انتخاب خدمات چاپ
-    </div>
-    <div class="step">
-      <b>۲</b>
-      ارسال مشخصات و فایل
-    </div>
-    <div class="step">
-      <b>۳</b>
-      دریافت پیش‌فاکتور
-    </div>
-    <div class="step">
-      <b>۴</b>
-      پرداخت و پیگیری سفارش
-    </div>
+    <div class="step"><b>۱</b>انتخاب خدمات چاپ</div>
+    <div class="step"><b>۲</b>ارسال مشخصات و فایل</div>
+    <div class="step"><b>۳</b>دریافت پیش‌فاکتور</div>
+    <div class="step"><b>۴</b>پرداخت و پیگیری سفارش</div>
   </div>
 </section>
+
 </main>
-<section id="order" class="order-section">
-  <div class="container">
-    <h2>ثبت سفارش آنلاین چاپ</h2>
-    <p>مشخصات سفارش خود را وارد کنید.</p>
 
-    <form id="orderForm">
-      <label>نوع خدمات چاپ</label>
-      <select id="service" required>
-        <option value="">انتخاب کنید</option>
-        <option value="چاپ سیلک">چاپ سیلک</option>
-    
-      </select>
-
-      <label>تعداد ضرب چاپ</label>
-      <input type="number" id="quantity" min="1" required>
-
-      <label>ابعاد یا توضیحات سفارش</label>
-      <input type="text" id="dimensions" placeholder="مثلاً 20 در 30 سانتی‌متر">
-
-      <label>بارگذاری فایل طرح</label>
-      <input type="file" id="design" accept=".jpg,.jpeg,.png,.pdf,.cdr,.ai">
-
-      <button type="button" onclick="calculateOrder()">محاسبه هزینه</button>
-
-      <h3 id="orderPrice">هزینه تقریبی: ۰ تومان</h3>
-
-      <button type="submit">ثبت سفارش</button>
-    </form>
-  </div>
-</section>
-
-<script>
-function calculateOrder() {
-  const quantity = Number(document.getElementById("quantity").value);
-
-  if (!Number.isFinite(quantity) || quantity < 1) {
-    alert("لطفاً تعداد ضرب چاپ را وارد کنید.");
-    return;
-  }
-
-  let total = quantity * 4500;
-  let discount = 0;
-
-  if (quantity > 10000) {
-    discount = 500000;
-  }
-
-  const finalPrice = total - discount;
-
-  document.getElementById("orderPrice").innerHTML =
-    "مبلغ اولیه: " + total.toLocaleString("fa-IR") + " تومان<br>" +
-    "تخفیف: " + discount.toLocaleString("fa-IR") + " تومان<br>" +
-    "مبلغ نهایی: " + finalPrice.toLocaleString("fa-IR") + " تومان";
-}
-
-document.getElementById("orderForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-  alert("فرم اولیه آماده است؛ اتصال ثبت سفارش در مرحله بعد انجام می‌شود.");
-});
-</script>
 <footer>
   <strong>CHAPINO</strong>
   <p>سامانه سفارش آنلاین خدمات چاپ</p>
@@ -344,12 +336,60 @@ document.getElementById("orderForm").addEventListener("submit", function(e) {
 </footer>
 
 <script>
-function calculate() {
-  const hits = Number(document.getElementById("hits").value);
-  const price = hits > 0 ? hits * 4500 : 0;
-  document.getElementById("price").textContent =
-    price.toLocaleString("fa-IR") + " تومان";
+const PRICE_PER_HIT = 4500;
+const DISCOUNT_LIMIT = 5000;
+const FIXED_DISCOUNT = 1000000;
+
+function calculatePrice(quantity) {
+  if (!Number.isSafeInteger(quantity) || quantity < 1) {
+    return {base: 0, discount: 0, final: 0};
+  }
+
+  const base = quantity * PRICE_PER_HIT;
+  const discount = quantity > DISCOUNT_LIMIT ? FIXED_DISCOUNT : 0;
+
+  return {
+    base: base,
+    discount: discount,
+    final: base - discount
+  };
 }
+
+function showPrice(quantity, baseId, discountId, finalId) {
+  const result = calculatePrice(quantity);
+
+  document.getElementById(baseId).textContent =
+    result.base.toLocaleString("fa-IR");
+
+  document.getElementById(discountId).textContent =
+    result.discount.toLocaleString("fa-IR");
+
+  document.getElementById(finalId).textContent =
+    result.final.toLocaleString("fa-IR");
+}
+
+function calculate() {
+  const quantity = Number(document.getElementById("hits").value);
+  showPrice(quantity, "priceBase", "priceDiscount", "priceFinal");
+}
+
+function calculateOrder() {
+  const quantity = Number(document.getElementById("quantity").value);
+  showPrice(quantity, "orderBase", "orderDiscount", "orderFinal");
+}
+
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const quantity = Number(document.getElementById("quantity").value);
+
+  if (!Number.isSafeInteger(quantity) || quantity < 1) {
+    alert("لطفاً تعداد معتبر ضرب چاپ را وارد کنید.");
+    return;
+  }
+
+  alert("فرم اولیه آماده است؛ اتصال ذخیره سفارش در مرحله بعد انجام می‌شود.");
+});
 </script>
 
 </body>
